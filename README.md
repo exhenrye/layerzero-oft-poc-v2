@@ -1,68 +1,127 @@
-# LayerZero OFT POC v2 - WalletConnect Integration
+# LayerZero OFT POC v2 - MetaMask Integration
 
-This is version 2 of the LayerZero OFT bridge with full WalletConnect/MetaMask integration where users sign and pay for their own transactions.
+This is version 2 of the LayerZero OFT bridge with MetaMask integration where users connect their wallet and sign their own transactions.
 
 ## Key Differences from v1
 
-- **No server wallet**: Users connect their own wallet (MetaMask, WalletConnect, etc.)
+- **No server wallet**: Users connect their own MetaMask wallet
 - **User pays gas**: Users pay for both approval and bridge transaction gas fees
 - **Decentralized**: No private keys stored on server
 - **Better UX**: Clear transaction flow with wallet confirmations
+- **Timeline UI**: Visual progress tracking for bridge transactions
 
 ## Setup
 
-1. Install dependencies:
+1. **Install dependencies:**
 ```bash
 npm install --legacy-peer-deps
 ```
 
-2. Get a WalletConnect Project ID:
-   - Go to https://cloud.walletconnect.com
-   - Create a new project
-   - Copy your Project ID
+2. **Configure RPC endpoints:**
+   - Copy `.env.example` to `.env`
+   - Get free RPC URLs from [Alchemy](https://alchemy.com) or [Infura](https://infura.io)
+   - Replace `YOUR_API_KEY` with your actual API keys for:
+     - Sepolia
+     - Base Sepolia
+     - Arbitrum Sepolia
+     - Polygon Amoy
 
-3. Update the Project ID in `frontend/index.html`:
-   - Find line: `const projectId = 'YOUR_WALLETCONNECT_PROJECT_ID';`
-   - Replace with your actual Project ID
-
-4. Start the server:
+3. **Start the server:**
 ```bash
 npm start
 ```
 
-5. Access the UI at http://localhost:3002
+4. **Access the application:**
+   - Open http://localhost:3002
+   - Connect your MetaMask wallet
+   - Make sure you have testnet tokens for gas fees
 
 ## How It Works
 
 ### User Flow:
-1. Connect wallet via WalletConnect or MetaMask
-2. Select source and destination chains
+1. Connect MetaMask wallet
+2. Select source and destination chains  
 3. Enter amount to bridge
-4. Approve tokens (if needed) - user signs and pays gas
-5. Execute bridge - user signs and pays LayerZero fees + gas
+4. The app automatically switches networks if needed
+5. Approve tokens (if needed) - sign transaction in MetaMask
+6. Execute bridge - sign transaction and pay LayerZero fees + gas
 
 ### Architecture:
-- **Backend**: Provides configuration, ABIs, and fee quotes only
+- **Backend**: Provides configuration, ABIs, and transaction building only
 - **Frontend**: Handles all wallet interactions and transaction signing
-- **No server wallet**: Fully decentralized approach
+- **Smart Contracts**: Pre-deployed LayerZero OFT adapters handle cross-chain messaging
+- **No server wallet**: Fully client-side approach
 
 ## Supported Chains
 
-- Ethereum Sepolia
-- Base Sepolia  
-- Arbitrum Sepolia
-- Polygon Amoy
+- **Ethereum Sepolia** (testnet)
+- **Base Sepolia** (testnet)
+- **Arbitrum Sepolia** (testnet)  
+- **Polygon Amoy** (testnet)
 
 ## Requirements
 
-Users need:
-- Tokens on the source chain
-- ETH for gas on the source chain
-- A Web3 wallet (MetaMask, WalletConnect compatible wallet, etc.)
+### For Users:
+- **MetaMask wallet** installed
+- **Testnet tokens** for gas fees:
+  - ETH on Sepolia, Base Sepolia, Arbitrum Sepolia
+  - POL/MATIC on Polygon Amoy
+- **PCEE tokens** to bridge (available on all supported chains)
+
+### For Developers:
+- **Node.js** (v18+)
+- **RPC endpoints** from Alchemy/Infura
+- **No private keys** or wallet setup needed
+
+## Getting Testnet Tokens
+
+### Testnet ETH:
+- **Sepolia**: https://sepoliafaucet.com/
+- **Base Sepolia**: https://docs.base.org/docs/tools/network-faucets/
+- **Arbitrum Sepolia**: https://faucet.quicknode.com/arbitrum/sepolia
+
+### Testnet MATIC (for Polygon Amoy):
+- **Polygon Faucet**: https://faucet.polygon.technology/
+
+## Features
+
+- ✅ **Full mesh connectivity** - bridge between any supported chains
+- ✅ **Automatic network switching** - adds networks to MetaMask if needed
+- ✅ **Real-time gas checking** - prevents failed transactions
+- ✅ **Transaction timeline** - visual progress tracking
+- ✅ **LayerZero Scan integration** - track cross-chain messages
+- ✅ **Transaction history** - local storage of bridge history
+- ✅ **Error handling** - helpful error messages for common issues
+
+## Technical Stack
+
+- **Frontend**: Vanilla JavaScript + Tailwind CSS
+- **Web3**: ethers.js v6 with MetaMask integration
+- **Backend**: Express.js (configuration only)
+- **Smart Contracts**: LayerZero OFT with MintBurnAdapter pattern
+- **Cross-chain**: LayerZero V2 protocol
 
 ## Running Both Versions
 
 - v1 (server-assisted): Runs on port 3001
-- v2 (fully decentralized): Runs on port 3002
+- v2 (client-side): Runs on port 3002
 
 Both can run simultaneously for comparison.
+
+## Architecture Overview
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   MetaMask      │    │   Frontend       │    │   Backend       │
+│   (User Keys)   │◄──►│   (ethers.js)    │◄──►│   (Config Only) │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+                                │
+                                ▼
+                       ┌──────────────────┐
+                       │  LayerZero OFT   │
+                       │  Smart Contracts │
+                       │  (Pre-deployed)  │
+                       └──────────────────┘
+```
+
+The user's private keys never leave MetaMask, and the backend only provides configuration data and builds unsigned transactions for MetaMask to sign.
