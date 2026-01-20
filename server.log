@@ -1,0 +1,8 @@
+
+> layerzero-oft-poc-v2@2.0.0 start
+> node backend/server.js
+
+
+🌉 OFT Bridge v2 API running on http://localhost:3002
+📱 Frontend: http://localhost:3002
+
