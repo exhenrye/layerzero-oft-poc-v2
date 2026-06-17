@@ -47,14 +47,14 @@ module.exports = {
     },
     arbitrum_sepolia: {
       eid: 40231, // LayerZero EndpointId for Arbitrum Sepolia
-      url: process.env.ARBITRUM_SEPOLIA_RPC_URL || "https://arb-sepolia.g.alchemy.com/v2/XbQHw6D9rpWAAEQoJpvoF",
+      url: process.env.ARBITRUM_SEPOLIA_RPC_URL || "https://arb-sepolia.g.alchemy.com/v2/YOUR_KEY",
       accounts: process.env.SEPOLIA_PRIVATE_KEY ? [process.env.SEPOLIA_PRIVATE_KEY] : [],
       chainId: 421614,
       timeout: 100000,
     },
     polygon_amoy: {
       eid: 40267, // LayerZero EndpointId for Polygon Amoy
-      url: process.env.POLYGON_AMOY_RPC_URL || "https://polygon-amoy.g.alchemy.com/v2/XbQHw6D9rpWAAEQoJpvoF",
+      url: process.env.POLYGON_AMOY_RPC_URL || "https://polygon-amoy.g.alchemy.com/v2/YOUR_KEY",
       accounts: process.env.SEPOLIA_PRIVATE_KEY ? [process.env.SEPOLIA_PRIVATE_KEY] : [],
       chainId: 80002,
       timeout: 100000,

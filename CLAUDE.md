@@ -3,14 +3,11 @@
 ## Important Environment Variables
 
 ### RPC URLs (Alchemy)
-These are Enea's Alchemy RPC endpoints for testing:
-- **Sepolia**: `https://eth-sepolia.g.alchemy.com/v2/XbQHw6D9rpWAAEQoJpvoF`
-- **Base Sepolia**: `https://base-sepolia.g.alchemy.com/v2/XbQHw6D9rpWAAEQoJpvoF`
-- **Arbitrum Sepolia**: `https://arb-sepolia.g.alchemy.com/v2/XbQHw6D9rpWAAEQoJpvoF`
-- **Polygon Amoy**: `https://polygon-amoy.g.alchemy.com/v2/XbQHw6D9rpWAAEQoJpvoF`
+Configured in `.env` (gitignored). See `.env.example` for the variable names:
+- `SEPOLIA_RPC_URL`, `BASE_SEPOLIA_RPC_URL`, `ARBITRUM_SEPOLIA_RPC_URL`, `POLYGON_AMOY_RPC_URL`
 
 ### Private Key
-- Deployer wallet: `0x746a52ab15c0d85c826c6e0c2a2a6e9b55821d41a4835021c365f193acccc9c3`
+- Deployer key lives in `.env` as `SEPOLIA_PRIVATE_KEY` (gitignored — never commit it).
 - Address: `0x2B6D3bdFFFf573956c611a1Fc98c80548EE10f20`
 
 ### Contract Addresses
